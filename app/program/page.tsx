@@ -118,9 +118,9 @@ export default function ProgramPage() {
     ];
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-purple-50/20">
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-purple-50/20 dark:from-slate-950 dark:via-indigo-950/30 dark:to-purple-950/20 transition-colors duration-300">
             {/* Header */}
-            <header className="sticky top-0 z-50 glass-card border-b">
+            <header className="sticky top-0 z-50 glass-card border-b border-border/50">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
                         <div className="w-12 h-12 bg-gradient-to-br from-indigo-600 via-purple-600 to-cyan-500 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg pulse-glow">
@@ -128,12 +128,12 @@ export default function ProgramPage() {
                         </div>
                         <div>
                             <h1 className="font-bold text-lg gradient-text">2-Day Cyber Essentials</h1>
-                            <p className="text-xs text-gray-600">Full Program Details</p>
+                            <p className="text-xs text-muted-foreground">Full Program Details</p>
                         </div>
                     </Link>
                     <nav className="hidden md:flex gap-8 items-center text-sm font-medium">
-                        <Link href="/" className="text-gray-700 hover:text-indigo-600 transition-colors">Home</Link>
-                        <Link href="/#syllabus" className="text-gray-700 hover:text-indigo-600 transition-colors">Syllabus</Link>
+                        <Link href="/" className="text-foreground/80 hover:text-primary transition-colors">Home</Link>
+                        <Link href="/#syllabus" className="text-foreground/80 hover:text-primary transition-colors">Syllabus</Link>
                         <Link href="/#contact" className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
                             Enroll Now
                         </Link>
@@ -144,16 +144,16 @@ export default function ProgramPage() {
             <main className="max-w-7xl mx-auto px-6 py-16">
                 {/* Page Header */}
                 <header className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold mb-6">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm font-semibold mb-6 border border-indigo-200 dark:border-indigo-800">
                         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
                         </svg>
                         Complete 16-Hour Program
                     </div>
-                    <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
+                    <h1 className="text-5xl md:text-6xl font-extrabold mb-6 text-foreground">
                         2-Day (16-Hour) <span className="gradient-text">Cybersecurity + AI</span> Programme
                     </h1>
-                    <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+                    <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
                         A holistic, instructor-ready schedule with timings, outcomes, hands-on activities
                         and AI add-ons — designed for weekend bootcamps.
                     </p>
@@ -167,8 +167,8 @@ export default function ProgramPage() {
                                 D1
                             </div>
                             <div>
-                                <h2 className="text-3xl md:text-4xl font-bold">Day 1 — Offensive Security + AI Assist</h2>
-                                <p className="text-gray-600 mt-2">8 Hours · Build cyber lab → learn recon → exploit vulnerabilities → use AI ethically</p>
+                                <h2 className="text-3xl md:text-4xl font-bold text-foreground">Day 1 — Offensive Security + AI Assist</h2>
+                                <p className="text-muted-foreground mt-2">8 Hours · Build cyber lab → learn recon → exploit vulnerabilities → use AI ethically</p>
                             </div>
                         </div>
 
@@ -177,23 +177,23 @@ export default function ProgramPage() {
                                 <div
                                     key={idx}
                                     className={`p-6 rounded-xl border-2 transition-all hover-lift ${session.topics.length === 0
-                                            ? "bg-gradient-to-r from-orange-50 to-yellow-50 border-orange-200"
-                                            : "bg-white border-indigo-100"
+                                        ? "bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 border-orange-200 dark:border-orange-800"
+                                        : "bg-white dark:bg-slate-900/50 border-indigo-100 dark:border-indigo-800"
                                         }`}
                                 >
                                     <div className="flex items-start gap-4">
                                         <div className="flex-shrink-0">
-                                            <div className="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-lg font-bold text-sm">
+                                            <div className="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-lg font-bold text-sm">
                                                 {session.time}
                                             </div>
                                         </div>
                                         <div className="flex-1">
-                                            <h3 className="text-xl font-bold text-gray-900 mb-3">{session.title}</h3>
+                                            <h3 className="text-xl font-bold text-foreground mb-3">{session.title}</h3>
                                             {session.topics.length > 0 && (
                                                 <ul className="space-y-2">
                                                     {session.topics.map((topic, topicIdx) => (
-                                                        <li key={topicIdx} className="flex items-start gap-3 text-gray-700">
-                                                            <svg className="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                                        <li key={topicIdx} className="flex items-start gap-3 text-foreground/80">
+                                                            <svg className="w-5 h-5 text-indigo-600 dark:text-indigo-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                                                 <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
                                                             </svg>
                                                             <span>{topic}</span>
@@ -217,8 +217,8 @@ export default function ProgramPage() {
                                 D2
                             </div>
                             <div>
-                                <h2 className="text-3xl md:text-4xl font-bold">Day 2 — Defensive Security + AI Detection</h2>
-                                <p className="text-gray-600 mt-2">8 Hours · Learn SOC skills → logs → SIEM → API testing → anomaly detection → professional report</p>
+                                <h2 className="text-3xl md:text-4xl font-bold text-foreground">Day 2 — Defensive Security + AI Detection</h2>
+                                <p className="text-muted-foreground mt-2">8 Hours · Learn SOC skills → logs → SIEM → API testing → anomaly detection → professional report</p>
                             </div>
                         </div>
 
@@ -227,23 +227,23 @@ export default function ProgramPage() {
                                 <div
                                     key={idx}
                                     className={`p-6 rounded-xl border-2 transition-all hover-lift ${session.topics.length === 0
-                                            ? "bg-gradient-to-r from-orange-50 to-yellow-50 border-orange-200"
-                                            : "bg-white border-purple-100"
+                                        ? "bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 border-orange-200 dark:border-orange-800"
+                                        : "bg-white dark:bg-slate-900/50 border-purple-100 dark:border-purple-800"
                                         }`}
                                 >
                                     <div className="flex items-start gap-4">
                                         <div className="flex-shrink-0">
-                                            <div className="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-bold text-sm">
+                                            <div className="px-4 py-2 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-lg font-bold text-sm">
                                                 {session.time}
                                             </div>
                                         </div>
                                         <div className="flex-1">
-                                            <h3 className="text-xl font-bold text-gray-900 mb-3">{session.title}</h3>
+                                            <h3 className="text-xl font-bold text-foreground mb-3">{session.title}</h3>
                                             {session.topics.length > 0 && (
                                                 <ul className="space-y-2">
                                                     {session.topics.map((topic, topicIdx) => (
-                                                        <li key={topicIdx} className="flex items-start gap-3 text-gray-700">
-                                                            <svg className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                                        <li key={topicIdx} className="flex items-start gap-3 text-foreground/80">
+                                                            <svg className="w-5 h-5 text-purple-600 dark:text-purple-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                                                 <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
                                                             </svg>
                                                             <span>{topic}</span>
@@ -261,7 +261,7 @@ export default function ProgramPage() {
 
                 {/* Deliverables */}
                 <section className="mb-16">
-                    <div className="glass-card rounded-2xl p-8 md:p-12 bg-gradient-to-br from-indigo-50 to-purple-50">
+                    <div className="glass-card rounded-2xl p-8 md:p-12 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30">
                         <div className="flex items-center gap-4 mb-8">
                             <div className="w-16 h-16 bg-gradient-to-br from-cyan-500 to-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl">
                                 <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
@@ -270,29 +270,29 @@ export default function ProgramPage() {
                                 </svg>
                             </div>
                             <div>
-                                <h2 className="text-3xl md:text-4xl font-bold">Student Deliverables & Resources</h2>
-                                <p className="text-gray-600 mt-2">Everything you need to succeed in your cybersecurity journey</p>
+                                <h2 className="text-3xl md:text-4xl font-bold text-foreground">Student Deliverables & Resources</h2>
+                                <p className="text-muted-foreground mt-2">Everything you need to succeed in your cybersecurity journey</p>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {deliverables.map((item, idx) => (
-                                <div key={idx} className="flex items-start gap-4 p-6 bg-white rounded-xl border-2 border-indigo-200 hover-lift">
+                                <div key={idx} className="flex items-start gap-4 p-6 bg-white dark:bg-slate-900 rounded-xl border-2 border-indigo-200 dark:border-indigo-800 hover-lift">
                                     <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold flex-shrink-0">
                                         {idx + 1}
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-gray-900">{item}</h3>
+                                        <h3 className="font-bold text-foreground">{item}</h3>
                                     </div>
                                 </div>
                             ))}
                         </div>
 
-                        <div className="mt-8 p-6 bg-white rounded-xl border-2 border-cyan-200">
-                            <h3 className="font-bold text-lg mb-2">🎯 Next Steps</h3>
-                            <p className="text-gray-700">
+                        <div className="mt-8 p-6 bg-white dark:bg-slate-900 rounded-xl border-2 border-cyan-200 dark:border-cyan-800">
+                            <h3 className="font-bold text-lg mb-2 text-foreground">🎯 Next Steps</h3>
+                            <p className="text-foreground/80">
                                 Generate Instructor Handbook, Student Workbook or Slide Deck?
-                                <Link href="/#contact" className="text-indigo-600 font-semibold hover:underline ml-1">
+                                <Link href="/#contact" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline ml-1">
                                     Contact us for custom materials
                                 </Link>
                             </p>

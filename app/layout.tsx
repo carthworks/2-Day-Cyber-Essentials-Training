@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ThemeToggle from "./components/ThemeToggle";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "2-Day Cyber Essentials | AI-Assisted Cybersecurity Workshop",
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body className="antialiased">
         {children}
         <ThemeToggle />
+        <Analytics />
       </body>
     </html>
   );
